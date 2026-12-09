@@ -3,12 +3,13 @@ import { checkWinner, checkDraw } from "./gameLogic";
 
 function minimax(
   board: GameBoard,
-  isMaximizing: boolean
+  isMaximizing: boolean,
+  depth: number
 ): number {
   const winner = checkWinner(board);
 
-  if (winner === "O") return 10;
-  if (winner === "X") return -10;
+  if (winner === "O") return 10 - depth;
+  if (winner === "X") return depth - 10;
   if (checkDraw(board)) return 0;
 
   if (isMaximizing) {
@@ -19,7 +20,7 @@ function minimax(
         const nextBoard = [...board];
         nextBoard[i] = "O";
 
-        const score = minimax(nextBoard, false);
+        const score = minimax(nextBoard, false, depth + 1);
         bestScore = Math.max(bestScore, score);
       }
     }
@@ -34,7 +35,7 @@ function minimax(
       const nextBoard = [...board];
       nextBoard[i] = "X";
 
-      const score = minimax(nextBoard, true);
+      const score = minimax(nextBoard, true, depth + 1);
       bestScore = Math.min(bestScore, score);
     }
   }
@@ -51,7 +52,7 @@ export function getBestMove(board: GameBoard): number | null {
       const nextBoard = [...board];
       nextBoard[i] = "O";
 
-      const score = minimax(nextBoard, false);
+      const score = minimax(nextBoard, false, 1);
 
       if (score > bestScore) {
         bestScore = score;

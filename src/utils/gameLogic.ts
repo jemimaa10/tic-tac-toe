@@ -1,4 +1,3 @@
-import Square from "../components/Square";
 import type { GameBoard, Player} from "../types/game";
 
 const winningCombinations = [
