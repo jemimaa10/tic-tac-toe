@@ -28,7 +28,7 @@ function App() {
     draws: 0,
   });
 
-  const scoredRound = useRef(false);
+  const scoredRound = useRef(false); // avoid counting the same round twice
 
   const winner = checkWinner(board);
   const isDraw = !winner && checkDraw(board);
@@ -82,7 +82,7 @@ function App() {
         setBoard(nextBoard);
         setCurrentPlayer("X");
       }
-    }, 500);
+    }, 500); // small delay so the AI doesnt move instantly
 
     return () => window.clearTimeout(timer);
   }, [board, currentPlayer, gameMode, isGameOver]);
@@ -133,11 +133,11 @@ function App() {
         <div className="menu-card">
 
           <h1>
-            Tic-Tac-<span>Toe</span>
+            Tic-<span className="title-x">Tac</span>-<span className="title-o">Toe</span>
           </h1>
 
           <p className="subtitle">
-            Choose Game Mode
+            Pick your opponent.
           </p>
 
           <div className="mode-options">
@@ -145,33 +145,35 @@ function App() {
               className="mode-button"
               onClick={() => setGameMode("AI")}
             >
-              <span className="mode-icon">🤖</span>
+              <span className="mode-icon" aria-hidden="true">
+                <span className="mark-x">1P</span>
+              </span>
               <span className="mode-title">
-                Player vs AI
+                Play against the computer
               </span>
               <span className="mode-description">
-                Challenge the computer
+                It never loses. Can you force a draw?
               </span>
-              <span className="mode-arrow">→</span>
             </button>
 
             <button
               className="mode-button"
               onClick={() => setGameMode("PVP")}
             >
-              <span className="mode-icon">👥</span>
-              <span className="mode-title">
-                Player vs Player
+              <span className="mode-icon" aria-hidden="true">
+                <span className="mark-o">2P</span>
               </span>
-              <span className="mode-description">
+              <span className="mode-title">
                 Play with a friend
               </span>
-              <span className="mode-arrow">→</span>
+              <span className="mode-description">
+                One screen, take turns.
+              </span>
             </button>
           </div>
 
           <p className="footer-note">
-            A simple game.
+            Made by Jeremy Felix.
           </p>
         </div>
       </main>
@@ -189,18 +191,18 @@ function App() {
             className="back-button"
             onClick={handleBackToMenu}
           >
-            ← Menu
+           Back
           </button>
-
-          
         </div>
 
-        <h1>Tic-Tac-Toe</h1>
+        <h1>
+          Tic-<span className="title-x">Tac</span>-<span className="title-o">Toe</span>
+        </h1>
 
         <p className="game-mode-label">
           {gameMode === "AI"
-            ? "PLAYER VS COMPUTER"
-            : "LOCAL MULTIPLAYER"}
+            ? "You vs the computer"
+            : "Two players, one screen"}
         </p>
 
         <Scoreboard
@@ -239,8 +241,8 @@ function App() {
 
         <p className="footer-note">
           {isGameOver
-            ? "Ready for another round?"
-            : "First to get three in a row wins."}
+            ? "One more round?"
+            : "Three in a row wins."}
         </p>
       </div>
     </main>

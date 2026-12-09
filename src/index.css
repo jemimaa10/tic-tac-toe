@@ -1,6 +1,20 @@
-
 * {
   box-sizing: border-box;
+}
+
+:root {
+  --desk: #d9cfba;
+  --paper: #fbf7ec;
+  --rule: #d6e1ea;
+  --margin: #e6a3a0;
+  --ink: #2b2a29;
+  --ink-soft: #6b665e;
+  --pen-x: #24408e;
+  --pen-o: #b8322a;
+  --highlight: #fbe98a;
+
+  --font-hand: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+  --font-body: "Nunito", system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -12,12 +26,13 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  font-family: Inter, system-ui, -apple-system, sans-serif;
-  background: #0b1220;
-  color: #f8fafc;
+  font-family: var(--font-body);
+  background: var(--desk);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
 
 button {
   font: inherit;
+  color: inherit;
 }
