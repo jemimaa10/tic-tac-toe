@@ -2,7 +2,7 @@
 
 Tic-tac-toe in the browser, made for the CoLearn Software Engineer Internship assessment.
 
-Live: https://YOUR-APP.vercel.app
+Live: https://tictactoe-jeremy.vercel.app
 
 You can play against a friend on the same screen, or against the computer. The best you can get is a draw if you're against the computer mheweheh 
 
