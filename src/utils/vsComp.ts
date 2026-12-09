@@ -8,8 +8,8 @@ function minimax(
 ): number {
   const winner = checkWinner(board);
 
-  if (winner === "O") return 10 - depth;
-  if (winner === "X") return depth - 10;
+  if (winner === "O") return 10 - depth; // win sooner = lebih bangus
+  if (winner === "X") return depth - 10; // lose later = ga buruk
   if (checkDraw(board)) return 0;
 
   if (isMaximizing) {
