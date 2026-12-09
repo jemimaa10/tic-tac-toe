@@ -152,7 +152,7 @@ function App() {
                 Play against the computer
               </span>
               <span className="mode-description">
-                It never loses. Can you force a draw?
+                It NEVER loses.
               </span>
             </button>
 
